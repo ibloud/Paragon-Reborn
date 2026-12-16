@@ -99,6 +99,14 @@ Candidate receipts to validate separately: game sales, original manga/print sale
 - Asset rights register and contribution agreements; a name/branding review.
 - A capped next-stage budget, responsible owner and explicit continue/revise/stop decision. No new monetization implementation or full-roster work is assigned by this document.
 
+## Comparative review · 15 December 2026
+
+[Predecessor 1.14](https://www.predecessorgame.com/en-US/news/patch-notes/Patch_notes_1.14) describes Eternals choices across heroes. [1.17](https://www.predecessorgame.com/en-US/news/patch-notes/Patch_Notes_1.17) revisits their balance. Budget for repeated tuning. Give testers equal access to cards and ask them to identify a counter before replaying a matchup. Keep tarot identity, build effects and deterministic story consequences separate. These comparisons establish neither balance nor demand. Measure solo and co-op replay value and support costs before considering live service.
+
+[Tartarus Arena](https://github.com/BartekZawadzki/TartarusArena#verification) reports pure logic tests, seeded headless matches, scenario results and packaged checks. Use that reporting pattern for [Phase 2](../ROADMAP.md#phase-2--vertical-slice). Keep packaging failures visible. Its Windows and UE 5.8 setup and cook workaround are outside scope.
+
+Only upstream documentation was reviewed. Tartarus limits MIT coverage to its own work. Epic assets remain separately restricted. No external code or content is cleared here. Substantive implementation still needs a scoped source license decision under [CONTRIBUTING](../CONTRIBUTING.md) and a suitable Unreal environment.
+
 ## Grant and counsel boundary
 Pitch a feasible original project and milestone to MegaGrants if it fits the program; do not pitch the grant as automatic rights clearance or permission to use Paragon branding. The 2026 application window is closed as of this review; no 2027 dates are established here. Legal-cost eligibility needs written program confirmation.
 The Veiled Dominion MIT/CC/proprietary wording conflict is a separate repository issue, not evidence that Epic changed its asset license.

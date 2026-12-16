@@ -32,9 +32,13 @@ Exit criterion: the same example data produces documented outcomes in a headless
 - [ ] Repeatable local setup
 - [ ] Automated smoke test and recorded demo
 
+Use the [v1 scenario](docs/rules/fixtures/first-slice-v1.json) as the demo script. Cast at 0, 1, 5 and 6 seconds. Only 0 and 5 should succeed. Each spends 20 resource and deals 120 + 30 card damage. Expect 60 resource and 200 target health at the end. Record commit, engine version, seed, expected and observed state per step, failures and reproduction steps. Require executable checks, repeatable local playback and human accessibility review. A fixture pass alone leaves these gates open.
+
 Exit criterion: a new contributor can run and verify the slice from written instructions.
 
 ## Phase 3 — Network validation
+
+Repeat the Phase 2 trace on two clients and compare each client with the server after reconciliation. Record divergent steps and latency alongside the original seed.
 
 - [ ] Server-authoritative ability execution
 - [ ] Two-client replication test

@@ -4,6 +4,12 @@
 
 This document describes the proposed system boundary. Components are planned unless linked to working code and tests.
 
+## First-slice evidence boundary
+
+Keep the rule calculation independent of input, animation and UI. In the proposed adapter, validate ability data before play, send a cast request to the rules layer and update the display from the accepted state. A rejected cast must leave resource and cooldown unchanged. Replay the [v1 fixture](rules/fixtures/first-slice-v1.json) before comparing any rendered result.
+
+[Project Orion](https://github.com/tomlooman/ActionRoguelike) offers examples of input, event-driven UI, save/resume, AI and replication. Its custom actions resemble the Gameplay Ability System (GAS). Experimental main-branch features may lack multiplayer support. For actual GAS, compare how [ParagonGAS](https://github.com/realchrisparker/ParagonGAS) connects tags and animation in a UE 5.6.1 teaching sample. Neither establishes local compatibility. Review engine fit and source rights before choosing an implementation.
+
 ## Responsibilities
 
 | Component | Owns | Does not own |
