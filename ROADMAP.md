@@ -28,7 +28,8 @@ Exit criterion: the same example data produces documented outcomes in a headless
 - [x] One original hero placeholder, adjacent-station movement, energy/cooldown and optional modifier.
 - [x] One authored decision with distinct next objectives and endings; combat and narrative separated.
 - [x] Deterministic replay and unchanged v1 fixture; [handoff and tests](docs/BROWSER_PROOF_HANDOFF.md).
-- [ ] Source-code license disposition approved by maintainer, native iPad/VoiceOver acceptance, and observed learner comprehension.
+- [x] Maintainer approved prototype-specific noncommercial code evaluation permission, retaining commercial rights.
+- [ ] Native iPad/VoiceOver acceptance and observed learner comprehension.
 
 This browser review candidate is not Phase 2 Unreal completion or networking proof.
 

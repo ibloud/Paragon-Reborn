@@ -97,6 +97,6 @@ node --test tests/browser-proof.test.cjs
 
 ## License
 
-Original documentation and website content are licensed under [CC BY 4.0](LICENSE). The browser-proof source code is a review candidate. Its contribution and source-code license disposition must be explicitly approved by the maintainer before merge; this change does not grant or change a general source-code license.
+Original documentation and website content are licensed under [CC BY 4.0](LICENSE). The owner has separately authorized a [prototype-specific source-code evaluation permission](LICENSE) for the new original code in PR #21: local noncommercial evaluation/testing and sharing findings without redistributing code. Commercial rights are reserved. This is not a general open-source license or permission to publicly redistribute the covered code; existing CC BY 4.0 documentation and website rights remain unchanged.
 
 Paragon assets are not included and are governed by Epic Games' applicable terms.

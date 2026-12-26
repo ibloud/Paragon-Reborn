@@ -1,6 +1,6 @@
 # Temperance: The Heat Reserve — browser proof / Unreal handoff
 
-Status: **isolated source-review candidate**. The original design was approved October 8; the owner requested the browser proof December 26, 2026. No Unreal project, third-party asset import, networked mode, commercial readiness, or production engine parity is implied. Review this exact source and code-license disposition before acceptance/publication.
+Status: **isolated source-review candidate**. The original design was approved October 8; the owner requested the browser proof December 26, 2026. No Unreal project, third-party asset import, networked mode, commercial readiness, or production engine parity is implied. Owner approved the prototype-specific evaluation permission; review this exact source before acceptance/publication.
 
 ## Run the rehearsal
 
@@ -19,7 +19,7 @@ In the existing Paragon-Reborn repository, run `python3 -m http.server 8000 --bi
 - `play/rules.js` pure state reducer: validate static data, update combat state, select a single authored encounter using explicit eligibility, consume offered choice, complete objective. Rejected actions return the same state. Scenario selection has one candidate so no RNG or multi-encounter deck is needed; seed recorded for future extension, not used to infer personality. Safe fallback if eligibility fails. `play/app.js` adapts native buttons/radio controls, textual meters, live feedback, focus and trace. It fetches only local JSON. No hidden tick or asynchronous action mutation after setup.
 - Combat and story records are separate. Scene selection is triggered by stabilized regulator without modifying combat through later narrative actions. Choice event ID is committed once, objective must match offered state, duplicate completion rejected. Tests cover snapshot/reducer replay; no persistent save/resume user feature yet.
 - Existing four-player Veiled Dominion, PIXIE, DUET, historical tarot archive and production asset contracts are unmodified. No new backend or package dependency, no new service or hosted preview.
-- Source review does **not** transfer a general source-code license. Existing CC BY 4.0 documentation/site terms remain unchanged. The maintainer must establish code-license disposition before this substantive source is accepted per CONTRIBUTING.md.
+- The [prototype-specific evaluation permission](../LICENSE) covers the new original code in PR #21 only. Local noncommercial evaluation/testing and sharing findings are allowed; commercial rights are reserved, and public redistribution/fork publication is not granted by this permission. Existing CC BY 4.0 documentation/site terms and any independent permissions remain unchanged. This is not a general code license or legal clearance.
 
 ## Replay trace to compare in a future Unreal build
 
