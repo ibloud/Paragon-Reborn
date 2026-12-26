@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temperance: The Heat Reserve | Return to the Void</title>
+<meta name="description" content="A small playable original browser rehearsal: prepare a card, stabilize a regulator, make a consequential story choice. No login, download, or timed input needed.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:title" content="Temperance: The Heat Reserve | Return to the Void">
+<meta property="og:description" content="Prepare your build and see how one choice shapes the next objective. Browser proof, not a released 3D game.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://ibloud.github.io/Paragon-Reborn/play/">
+<style>
+:root{--bg:#0a0a0f;--surface:#111118;--border:rgba(255,255,255,.1);--text:#e8e8f0;--muted:#9a9aac;--accent:#7c6af7;--accent2:#c86dd7;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:#b8adff}main{max-width:920px;margin:auto;padding:48px 24px 80px}.eyebrow,.label{font:.9rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.02;font-weight:400;letter-spacing:-.04em;margin:18px 0}h1 em{font-style:normal;color:#b8adff}h2{font-size:1.35rem;font-weight:500;margin:0 0 12px}.lede{font-size:1.15rem;color:var(--muted);max-width:680px}.status{margin:30px 0;padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:28px 0}.card{padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:8px}.card p,.card li{color:var(--muted)}.card{margin-bottom:20px}a:focus-visible{outline:2px solid #b8adff;outline-offset:4px}th,td{overflow-wrap:break-word}th:first-child,td:first-child{width:35%}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}.card ul{padding-left:20px}.cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 44px}.button{display:inline-block;padding:11px 15px;border:1px solid var(--border);border-radius:5px;text-decoration:none}.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}.small{font-size:1rem;color:var(--muted)}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--border);vertical-align:top}th{font:.9rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}footer{margin-top:55px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:1rem}@media(max-width:650px){th,td{padding:10px 6px}td{font-size:1rem}.grid{grid-template-columns:1fr}main{padding:32px 18px 60px}}
+
+/* Owner direction: readable defaults; preserve the established font families. */
+html { font-size:112.5%; }
+html[data-reading-size="large"] { font-size:137.5%; }
+body { font-size:1rem; line-height:1.7; }
+h1,h2,h3 { letter-spacing:normal; }
+p,li,td { overflow-wrap:anywhere; }
+button[data-reading-toggle] { font:inherit; min-width:48px; min-height:48px; padding:.5rem .8rem; border:1px solid currentColor; border-radius:.3rem; background:var(--surface); color:var(--text); cursor:pointer; }
+button[data-reading-toggle]:focus-visible { outline:3px solid #b8adff; outline-offset:4px; }
+button[data-reading-toggle][aria-pressed="true"] { border-width:3px; }
+a { text-underline-offset:.18em; }
+
+.button { min-height:48px; }
+table { table-layout:fixed; }
+
+
+/* Same local palette and readable type; scoped browser rehearsal presentation. */
+[hidden]{display:none!important}
+nav { max-width:920px; margin:auto; display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; padding:1rem; }
+nav a { min-height:48px; display:inline-flex;align-items:center;}
+main { padding-top:1rem; }
+h1 {font-size:clamp(2rem,6vw,4rem);margin:.6rem 0}
+h2 {font-size:1.4rem;line-height:1.25}
+h3 {font-size:1.12rem;line-height:1.3}
+p {margin:.55rem 0}
+section.card {min-width:0}
+.eyebrow,.label{color:#b8adff}
+button:not([data-reading-toggle]), .control-label { min-height:48px; font:inherit; border:1px solid #9a9aac; border-radius:6px; color:var(--text); background:var(--surface); padding:.55rem .85rem; cursor:pointer; overflow-wrap:anywhere; }
+button.primary:not([data-reading-toggle]){background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #b8adff;outline-offset:4px}
+button:disabled{cursor:not-allowed;opacity:.6}
+fieldset{min-width:0;margin:0;border:1px solid #9a9aac;padding:.75rem;border-radius:6px}
+legend{padding:0 .3rem;font-weight:600}
+.control-label{display:flex;gap:.55rem;align-items:flex-start;margin:.4rem 0}
+.control-label input{flex:0 0 auto;width:1.15rem;height:1.15rem;margin:.2rem 0 0}
+.control-label:has(input:checked){border:2px solid #b8adff}
+.learner-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.8rem 0}
+.stat-grid>div{border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;background:var(--bg);min-width:0}
+.stat-grid dt{font-size:.9rem;color:var(--muted)}
+.stat-grid dd{margin:0;font-size:1.3rem;font-weight:600;color:var(--text)}
+meter{width:100%;height:1rem;display:block;margin:.25rem 0}
+.station-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.station-list li{display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:.4rem;border:1px solid #5b586e;border-radius:8px;padding:.6rem;min-height:6rem}
+.station-list li[data-current="true"]{border:2px solid #b8adff;background:var(--surface)}
+.station-list button{width:100%}
+.station-mark{display:block;min-height:1.7em;color:#b8adff;font-weight:600;text-align:center}
+.actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.9rem 0}
+.actions button{max-width:100%}
+.status{margin:1rem 0;color:var(--text)}
+#story h3:focus,#objective-heading:focus,#ending-heading:focus{outline:3px solid #b8adff;outline-offset:4px}
+.choice-list{display:grid;gap:.65rem}
+.choice{padding:.7rem;border:1px solid #5b586e;border-radius:7px}
+.choice button{text-align:left;width:100%}
+#trace{max-height:19rem;overflow:auto;scrollbar-color:#b8adff var(--bg);padding-left:1.5rem}
+#trace li{margin:.5rem 0;overflow-wrap:anywhere}
+noscript{display:block;padding:1rem;border:1px solid #9a9aac}
+@media(max-width:650px){.learner-grid,.station-list{grid-template-columns:1fr}.station-list li{min-height:0}.stat-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script defer src="../assets/reading-size.js"></script>
+<script defer src="rules.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<nav aria-label="Project navigation"><a href="../">Project home</a><a href="../megagrant/">Evidence and grant readiness</a><button type="button" data-reading-toggle aria-pressed="false" hidden>Larger text</button></nav>
+<main>
+<p class="eyebrow">RETURN TO THE VOID · ORIGINAL SOLO REHEARSAL</p>
+<h1>Temperance: <em>The Heat Reserve</em></h1>
+<p class="lede">A settlement is losing heat. You are its civic heat steward. Prepare a build, stabilize the pressure regulator, then decide where its last reserve goes.</p>
+<p>This is a small, self-contained browser test using an original placeholder scene. Nothing happens until you choose an action; no timer runs while you read. Use touch, a mouse, or Tab and Enter. No account, music, 3D renderer, enemy AI or multiplayer connection.</p>
+<noscript>The rehearsal requires JavaScript. The <a href="../docs/BROWSER_PROOF_HANDOFF.md">readable handoff</a> describes the same rules and encounter without running the game.</noscript>
+<p id="loading" class="status" role="status">Loading the versioned scenario…</p>
+<div id="game" hidden>
+<section class="card" aria-labelledby="build-title">
+<h2 id="build-title">1. Prepare your build</h2>
+<fieldset id="build"><legend>Choose one setup before using Heat pulse</legend>
+<label class="control-label"><input name="build" type="radio" value="baseline" checked><span><strong>Baseline</strong><br>120 pressure reduction per successful pulse.</span></label>
+<label class="control-label"><input name="build" type="radio" value="reserved"><span><strong>Coins · Reserved Capacity</strong><br>+30 pressure reduction per successful pulse; no change to energy cost or cooldown.</span></label>
+</fieldset>
+<p>Both options are free. Your card selection locks after the first pulse. Card symbolism is a theme, not a power ranking.</p>
+</section>
+<section class="card" aria-labelledby="arena-title">
+<h2 id="arena-title">2. Stabilize the regulator</h2>
+<div class="learner-grid"><div>
+<dl class="stat-grid" aria-label="Rehearsal state">
+<div><dt>Hero health</dt><dd id="health">1000 / 1000</dd><meter id="health-meter" min="0" max="1000" value="1000" aria-label="Hero health"></meter></div>
+<div><dt>Energy</dt><dd id="energy">100 / 100</dd><meter id="energy-meter" min="0" max="100" value="100" aria-label="Energy"></meter></div>
+<div><dt>Regulator pressure (reduce to zero)</dt><dd id="pressure">500 / 500</dd><meter id="pressure-meter" min="0" max="500" value="500" aria-label="Regulator pressure"></meter></div>
+<div><dt>Cooldown</dt><dd id="cooldown">Ready</dd><dt>Simulated time</dt><dd id="time">0 s</dd></div>
+</dl>
+<p>Health remains fixed in this controlled rehearsal; incoming damage and counters are not implemented.</p>
+</div><div>
+<h3>Heat pulse</h3>
+<p id="effect">120 pressure reduction · 20 energy · five-second cooldown</p>
+<p>Move one station at a time. Pulse only at the regulator. Advance simulated time explicitly after a pulse. A rejected action spends no energy and starts no cooldown.</p>
+<div class="actions"><button id="cast" class="primary" type="button">Use Heat pulse</button><button id="wait-one" type="button">Advance 1 second</button><button id="wait-ready" type="button">Advance 5 seconds</button></div>
+</div></div>
+<h3>Arena stations</h3>
+<p id="location">Temperance is at the supply station.</p>
+<ol class="station-list" aria-label="Three adjacent arena stations">
+<li data-current="true"><span class="station-mark" id="position-0">● Temperance</span><button type="button" data-move="0" aria-current="location">Supply station</button></li>
+<li data-current="false"><span class="station-mark" id="position-1">Regulator</span><button type="button" data-move="1">Pressure regulator</button></li>
+<li data-current="false"><span class="station-mark" id="position-2">Shelter</span><button type="button" data-move="2">Shelter gate</button></li>
+</ol>
+<p id="feedback" role="status" aria-live="polite" class="status">Choose a build or move toward the regulator.</p>
+</section>
+<section class="card" id="story" aria-labelledby="story-title">
+<h2 id="story-title">3. The reserve decision</h2>
+<p id="story-lock">Stabilize the regulator to unlock the authored encounter.</p>
+<div id="story-open" hidden>
+<h3 id="encounter-heading" tabindex="-1">The reserve decision is open</h3><p id="situation"></p>
+<div id="choices" class="choice-list"></div>
+<div id="objective" hidden><h3 id="objective-heading" tabindex="-1">Next objective</h3><p id="objective-text"></p><button type="button" id="complete" class="primary">Complete this objective</button></div>
+<div id="ending" hidden><h3 id="ending-heading" tabindex="-1">End of this rehearsal</h3><p id="ending-text"></p></div>
+<p>Story decisions change the next objective and ending, not damage, cooldown, energy or any competitive statistics. Neither option is a moral score.</p>
+</div>
+</section>
+<section class="card" aria-labelledby="trace-title"><h2 id="trace-title">4. Review and try another choice</h2><p>Each action is shown below, including rejected actions. The same build and actions produce the same result. The trace is local to this tab and clears when you restart or reload.</p><div class="actions"><button type="button" id="reset">Start a new rehearsal (clears this run)</button></div><ol id="trace" aria-label="Recent rehearsal actions" tabindex="0"></ol></section>
+</div>
+<section class="card"><h2>What this proves, and what it does not</h2><p>One browser rules rehearsal: movement between three stations, one ability, one optional modifier and a branching authored decision. It preserves the original v1 fixture separately. It does not establish market demand, a complete combat system, Unreal compatibility, native accessibility acceptance, networking, or final artwork.</p><p><a href="../docs/BROWSER_PROOF_HANDOFF.md">Production handoff and rule trace</a> · <a href="../">Back to the project hub</a></p></section>
+<footer>Return to the Void — original game experiment · Loptr Lab · No third-party game assets or recordings included.</footer>
+</main>
+</body>
+</html>

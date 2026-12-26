@@ -21,3 +21,10 @@ jobs:
         run: python scripts/validate_repo.py
       - name: Validate Phase 1 rules contract
         run: python scripts/validate_rules.py
+
+      - name: Set up Node for browser proof tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Browser proof deterministic rules and replay tests
+        run: node --test tests/browser-proof.test.cjs

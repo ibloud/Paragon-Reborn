@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
     "README.md", "LICENSE", "CONTRIBUTING.md", "ROADMAP.md",
     "docs/ARCHITECTURE.md", "docs/PARAGON_ASSET_NOTES.md", "index.html",
+    "play/index.html", "play/rules.js", "play/app.js", "play/scenario-v2.json",
+    "docs/BROWSER_PROOF_HANDOFF.md", "tests/browser-proof.test.cjs",
 ]
 
 class PageParser(HTMLParser):
@@ -40,6 +42,40 @@ page.feed((ROOT / "index.html").read_text(encoding="utf-8"))
 errors.extend(page.errors)
 if not page.title_text:
     errors.append("index.html has no non-empty title")
+
+class ProofParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.errors = []
+        self.styles = 0
+        self.scripts = []
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if "id" in values:
+            ident = values["id"]
+            if ident in self.ids:
+                self.errors.append(f"duplicate proof ID: {ident}")
+            self.ids.add(ident)
+        if tag == "style" or (tag == "link" and values.get("rel") == "stylesheet"):
+            self.styles += 1
+        if tag == "script" and "src" in values:
+            self.scripts.append(values["src"])
+
+proof = ProofParser()
+proof.feed((ROOT / "play/index.html").read_text(encoding="utf-8"))
+errors.extend(proof.errors)
+if proof.styles != 1:
+    errors.append("play page must have a single local presentation authority")
+if proof.scripts != ["../assets/reading-size.js", "rules.js", "app.js"]:
+    errors.append("unexpected proof script dependencies")
+for path in ("index.html", "megagrant/index.html"):
+    contents = (ROOT / path).read_text(encoding="utf-8")
+    expected = 'href="play/"' if path == "index.html" else 'href="../play/"'
+    if expected not in contents:
+        errors.append(f"missing proof entry on {path}")
+if 'https://ibloud.github.io/Paragon-Reborn/play/' not in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
+    errors.append("missing proof sitemap route")
 
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 if "Project status: concept and pre-production" not in readme:

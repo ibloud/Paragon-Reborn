@@ -1,0 +1,64 @@
+{
+  "rulesVersion": 2,
+  "contentVersion": 1,
+  "seed": 1701,
+  "hero": {
+    "id": "hero_01",
+    "name": "Temperance",
+    "maxHealth": 1000,
+    "startingEnergy": 100
+  },
+  "ability": {
+    "id": "heat-pulse",
+    "name": "Heat pulse",
+    "cost": 20,
+    "cooldownSeconds": 5,
+    "baseEffect": 120
+  },
+  "card": {
+    "id": "reserved-capacity",
+    "name": "Reserved Capacity",
+    "suit": "Coins",
+    "bonus": 30,
+    "slots": 1
+  },
+  "target": {
+    "id": "pressure-regulator",
+    "name": "Pressure regulator",
+    "startingPressure": 500
+  },
+  "locations": [
+    "Supply station",
+    "Pressure regulator",
+    "Shelter gate"
+  ],
+  "castPosition": 1,
+  "encounter": {
+    "id": "reservoir-failure",
+    "heroId": "hero_01",
+    "locationId": "pressure-regulator",
+    "situation": "A settlement's reservoir has failed. Temperance, the civic heat steward, has stabilized the pressure regulator. One reserve remains. The emergency crews and the occupied shelters both need it.",
+    "choices": [
+      {
+        "id": "shelter",
+        "label": "Keep the shelters warm",
+        "cost": "Emergency crews must work with a smaller reserve.",
+        "objective": "Verify the shelter heat circuit",
+        "completion": "The shelters have stable heat. Emergency crews must arrange a second supply route."
+      },
+      {
+        "id": "crew",
+        "label": "Release reserves to emergency crews",
+        "cost": "The shelters must ration heat until the circuit is restored.",
+        "objective": "Confirm the emergency crew handoff",
+        "completion": "Emergency crews receive the reserve. The shelters adopt a temporary rationing plan."
+      }
+    ]
+  },
+  "fallback": {
+    "id": "safe-return",
+    "situation": "No authored encounter is eligible. Return safely to the supply station.",
+    "objective": "Record safe return",
+    "completion": "The rehearsal ended safely. No reward or combat state was changed."
+  }
+}
