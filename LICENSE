@@ -12,3 +12,31 @@ https://creativecommons.org/licenses/by/4.0/legalcode
 SPDX-License-Identifier: CC-BY-4.0
 
 This license does not grant rights to Epic Games' Paragon assets, trademarks, or other third-party material. Those assets are not included in this repository.
+
+## Temperance browser proof — separate source-code evaluation permission
+
+Owner decision, December 26, 2026. This is a narrow evaluation permission, not
+an open-source or general production-code license.
+
+**Covered code:** the new original browser-proof source introduced in
+[PR #21](https://github.com/ibloud/Paragon-Reborn/pull/21), specifically
+`play/rules.js`, `play/app.js`, and `tests/browser-proof.test.cjs`, in the
+reviewed prototype revision only. Other existing code, later revisions, and
+other projects do not acquire a license through this permission.
+
+Loptr Lab permits you to inspect, run, and adapt that covered code locally for
+noncommercial evaluation and testing. You may share test findings, reproduction
+steps, and bug reports without redistributing the covered code. This permission
+does not authorize commercial use, commercial development, public
+redistribution of the code (including modified copies), or publication of forks
+of the code. Those uses require separate permission from the applicable rights
+holder, except where independently permitted by applicable law, existing
+permissions, or applicable platform terms. Commercial rights in the covered
+code are reserved.
+
+This separate permission does not grant rights in third-party materials,
+names or marks, or unrelated project content. Existing CC BY 4.0 rights in
+original documentation and website content above are unchanged, including the
+commercial sharing and adaptation rights already granted by CC BY 4.0. It does
+not narrow existing permissions. No third-party rights or legal review are
+implied.

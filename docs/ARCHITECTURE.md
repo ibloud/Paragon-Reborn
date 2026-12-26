@@ -2,7 +2,7 @@
 
 ## Status
 
-This document describes the proposed system boundary. Components are planned unless linked to working code and tests.
+This document describes the proposed system boundary. Components are planned unless linked to working code and tests. The [isolated browser rehearsal](BROWSER_PROOF_HANDOFF.md) now demonstrates a single hero and scenario using separately versioned data; no shared engine integration or production UE implementation is shown.
 
 ## First-slice evidence boundary
 
@@ -14,7 +14,7 @@ Keep the rule calculation independent of input, animation and UI. In the propose
 
 | Component | Owns | Does not own |
 |---|---|---|
-| Paragon-Reborn | Roadmap, public site, architecture contracts, future Unreal implementation | Redistributing Epic assets |
+| Paragon-Reborn | Roadmap, public site, isolated first browser proof, architecture contracts, future Unreal implementation | Redistributing Epic assets |
 | veiled-dominion-engine | Browser prototypes, deck/rule experiments, lightweight visualization | Production Unreal rendering or authoritative game servers |
 | training | Contributor preparation and scored exercises | Production runtime code |
 

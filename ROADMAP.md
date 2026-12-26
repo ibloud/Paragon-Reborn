@@ -23,6 +23,16 @@ Exit criterion: the same example data produces documented outcomes in a headless
 
 **Current evidence:** `docs/rules/` contains the v1 contract, a deterministic first-slice fixture, and a dependency-free validator.
 
+## Phase 1b — Isolated browser rehearsal
+
+- [x] One original hero placeholder, adjacent-station movement, energy/cooldown and optional modifier.
+- [x] One authored decision with distinct next objectives and endings; combat and narrative separated.
+- [x] Deterministic replay and unchanged v1 fixture; [handoff and tests](docs/BROWSER_PROOF_HANDOFF.md).
+- [x] Maintainer approved prototype-specific noncommercial code evaluation permission, retaining commercial rights.
+- [ ] Native iPad/VoiceOver acceptance and observed learner comprehension.
+
+This browser review candidate is not Phase 2 Unreal completion or networking proof.
+
 ## Phase 2 — Vertical slice
 
 - [ ] One playable original hero with generic/original assets
@@ -63,11 +73,11 @@ Direction: [original hero-card design](docs/ORIGINAL_HERO_CARD_DIRECTION.md).
 - [x] Document tarot/build/story separation and original-IP transition.
 - [x] Mark historical roster research as non-production.
 - [ ] Review original character briefs and provenance records.
-- [ ] Propose separately versioned exact mechanics without changing v1 fixtures.
-- [ ] Prove one original hero, one modifier and one consequential authored choice.
-- [ ] Verify deterministic replay, invalid-choice rejection and safe fallback.
+- [x] Propose separately versioned exact mechanics without changing v1 fixtures.
+- [x] Implement browser-only one original hero, one modifier and one consequential authored choice (human acceptance and 3D proof remain open).
+- [x] Verify deterministic replay, invalid-choice rejection and safe fallback in browser rules tests.
 - [ ] Expand to three heroes / twelve cards only after the first proof passes.
 - [ ] Human accessibility and balance playtest; publish evidence and limitations.
 - [ ] Audit historical public branding/downloads and clear intended release scope.
 
-No playable tarot system or completed IP migration is claimed.
+The isolated browser rehearsal is playable; no complete tarot system, real-time combat, Unreal integration or completed IP migration is claimed.

@@ -35,4 +35,4 @@ A contribution is ready when its stated acceptance criteria pass, links and docu
 
 ## Licensing
 
-By contributing documentation or website content, you agree to license that contribution under CC BY 4.0. Source code is not yet accepted under a general code license; open an issue before contributing substantive code so maintainers can establish an appropriate code license.
+By contributing documentation or website content, you agree to license that contribution under CC BY 4.0. The maintainer approved a [prototype-specific source-code evaluation permission](LICENSE) for the new original code in PR #21 only. Inspect, run or adapt it locally for noncommercial evaluation and testing, and share findings or bug reports without redistributing that code. Commercial use and public redistribution/fork publication are not granted by this permission; separate permission is required unless independently authorized. Existing CC BY rights remain unchanged. There is no general source-code contribution or future-revision license; open an issue and agree the code-license/contribution scope separately before contributing substantive code.
