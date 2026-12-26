@@ -35,6 +35,15 @@ nav { max-width:920px; margin:auto; display:flex; flex-wrap:wrap; gap:.5rem 1rem
 nav a { min-height:48px; display:inline-flex;align-items:center;}
 main { padding-top:1rem; }
 h1 {font-size:clamp(2rem,6vw,4rem);margin:.6rem 0}
+.proof-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem);gap:1.5rem;align-items:start;margin-bottom:1rem}
+.proof-hero-copy{min-width:0;align-self:center}
+.proof-hero h1{font-size:clamp(1.8rem,4.6vw,3.3rem);line-height:1.12;overflow-wrap:anywhere}
+.hero-portrait{margin:0;min-width:0;width:100%;max-width:18rem;justify-self:end}
+.hero-portrait img{display:block;width:100%;height:auto;border:1px solid #5b586e;border-radius:8px}
+.hero-portrait figcaption{margin-top:.45rem;font-size:1rem;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:820px){.proof-hero{grid-template-columns:minmax(0,1fr);gap:.75rem}.hero-portrait{justify-self:center;max-width:15rem}}
+html[data-reading-size="large"] .proof-hero{grid-template-columns:minmax(0,1fr);gap:.75rem}
+html[data-reading-size="large"] .hero-portrait{justify-self:center;max-width:15rem}
 h2 {font-size:1.4rem;line-height:1.25}
 h3 {font-size:1.12rem;line-height:1.3}
 p {margin:.55rem 0}
@@ -80,9 +89,17 @@ noscript{display:block;padding:1rem;border:1px solid #9a9aac}
 <body>
 <nav aria-label="Project navigation"><a href="../">Project home</a><a href="../megagrant/">Evidence and grant readiness</a><button type="button" data-reading-toggle aria-pressed="false" hidden>Larger text</button></nav>
 <main>
+<header class="proof-hero" aria-labelledby="proof-title">
+<div class="proof-hero-copy">
 <p class="eyebrow">RETURN TO THE VOID · ORIGINAL SOLO REHEARSAL</p>
-<h1>Temperance: <em>The Heat Reserve</em></h1>
+<h1 id="proof-title">Temperance:<br><em>The Heat Reserve</em></h1>
 <p class="lede">A settlement is losing heat. You are its civic heat steward. Prepare a build, stabilize the pressure regulator, then decide where its last reserve goes.</p>
+</div>
+<figure class="hero-portrait">
+<img src="../assets/temperance-concept.webp" width="840" height="1050" alt="Temperance, a short-haired civic heat steward in a dark purple coat, stands among a snowy settlement's copper heat conduits and glowing amber and violet gauges." decoding="async">
+<figcaption>AI-assisted original character concept · provisional, not a rigged asset.</figcaption>
+</figure>
+</header>
 <p>This is a small, self-contained browser test using an original placeholder scene. Nothing happens until you choose an action; no timer runs while you read. Use touch, a mouse, or Tab and Enter. No account, music, 3D renderer, enemy AI or multiplayer connection.</p>
 <noscript>The rehearsal requires JavaScript. The <a href="../docs/BROWSER_PROOF_HANDOFF.md">readable handoff</a> describes the same rules and encounter without running the game.</noscript>
 <p id="loading" class="status" role="status">Loading the versioned scenario…</p>
