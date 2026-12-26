@@ -9,6 +9,7 @@ REQUIRED = [
     "README.md", "LICENSE", "CONTRIBUTING.md", "ROADMAP.md",
     "docs/ARCHITECTURE.md", "docs/PARAGON_ASSET_NOTES.md", "index.html",
     "play/index.html", "play/rules.js", "play/app.js", "play/scenario-v2.json",
+    "assets/temperance-concept.webp",
     "docs/BROWSER_PROOF_HANDOFF.md", "tests/browser-proof.test.cjs",
 ]
 
@@ -50,6 +51,7 @@ class ProofParser(HTMLParser):
         self.errors = []
         self.styles = 0
         self.scripts = []
+        self.portraits = []
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if "id" in values:
@@ -61,6 +63,8 @@ class ProofParser(HTMLParser):
             self.styles += 1
         if tag == "script" and "src" in values:
             self.scripts.append(values["src"])
+        if tag == "img" and values.get("src") == "../assets/temperance-concept.webp":
+            self.portraits.append(values)
 
 proof = ProofParser()
 proof.feed((ROOT / "play/index.html").read_text(encoding="utf-8"))
@@ -69,6 +73,13 @@ if proof.styles != 1:
     errors.append("play page must have a single local presentation authority")
 if proof.scripts != ["../assets/reading-size.js", "rules.js", "app.js"]:
     errors.append("unexpected proof script dependencies")
+if len(proof.portraits) != 1 or not proof.portraits[0].get("alt") or proof.portraits[0].get("width") != "840" or proof.portraits[0].get("height") != "1050":
+    errors.append("proof hero must include one descriptive, dimensioned original portrait")
+portrait_file = ROOT / "assets/temperance-concept.webp"
+if portrait_file.is_file():
+    portrait_bytes = portrait_file.read_bytes()
+    if not (portrait_bytes.startswith(b"RIFF") and portrait_bytes[8:12] == b"WEBP" and len(portrait_bytes) < 160_000):
+        errors.append("portrait must be an optimized WebP under 160 KB")
 for path in ("index.html", "megagrant/index.html"):
     contents = (ROOT / path).read_text(encoding="utf-8")
     expected = 'href="play/"' if path == "index.html" else 'href="../play/"'

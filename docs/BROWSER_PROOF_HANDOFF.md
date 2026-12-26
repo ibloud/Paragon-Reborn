@@ -47,6 +47,15 @@ Continue at 10 and 15 seconds to stabilize. Expected pressure 0, energy 20, heal
 
 Epic references: [Third Person template](https://dev.epicgames.com/documentation/en-us/unreal-engine/third-person-template-in-unreal-engine), [Gameplay Ability System](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine). UE workstation, rigged character integration, toolchain, project packaging and physical acceptance remain open. Rights review precedes any optional Paragon asset acquisition or public production release. No final hero name, art, trademark clearance, endorsement, commercial result or license claim.
 
+## Temperance concept portrait — editorial reference only
+
+Owner requested the original AI-assisted concept portrait for the upper right of the existing playable page. Its visual brief interprets the documented civic heat steward: winter settlement, thermal infrastructure, practical coat and regulator instrumentation. No Epic character imagery, assets, names, or likeness references were used in this illustration. It is a provisional visual-design reference, not final game canon, a rigged asset, or an authorization to import any third-party material.
+
+- Source: original portrait generated with AI assistance for the owner's requested review on December 26, 2026; original 1122 × 1402 PNG retained in the owner's workspace. SHA-256: `1b3a16e5c19a33a880a898b382d536edab2eb3681661c7acae2dd2a2711adae4`.
+- Website derivative: [assets/temperance-concept.webp](../assets/temperance-concept.webp), 840 × 1050 WebP, 88,978 bytes, resized without cropping or overlay. SHA-256: `13cd92395f60a90eaac95bb5cf4ec58cda4d4ff638e5712c0ff9d0c015e2a22f`.
+- Intended use: still portrait in the existing browser-proof hero, beside the left title/lede; stacked on narrow viewports and in enlarged reading mode. Descriptive alt text and explicit AI-assisted/provisional caption. No gameplay, rule data, existing licensing, canonical routes, or 3D production claims changed by this addition.
+- Rights/production disposition: existing repository terms and source-code evaluation permission remain unchanged. This concept is not a released character model or clearance of marks, likenesses, merchandising, or other production uses. Separate human rights and asset-review gates remain.
+
 ## Validation and acceptance
 
 Run `python3 scripts/validate_repo.py`, `python3 scripts/validate_rules.py`, `node --test tests/browser-proof.test.cjs`. The latter contains 14 tests of v2 validation, original fixture-equivalent replay, bounded state, movement, costs, cooldown, modifier, rejection, both successful paths, invalid/duplicate choices, fallback and snapshot/replay with separate combat state.
